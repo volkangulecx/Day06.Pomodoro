@@ -1,0 +1,58 @@
+﻿<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Pomodoro (25/5)</title>
+    <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+    <main class="container">
+        <header class="hero">
+            <h1>Pomodoro</h1>
+            <p>25 dakika odak + 5 dakika mola. Başlat/Durdur/Sıfırla ile yönet; bitince sesli uyarı.</p>
+        </header>
+
+
+        <section class="timer">
+            <div class="ring">
+                <svg viewBox="0 0 120 120" width="220" height="220" aria-hidden="true">
+                    <circle class="bg" cx="60" cy="60" r="54" />
+                    <circle id="progress" class="fg" cx="60" cy="60" r="54" />
+                </svg>
+                <div class="time" id="time" aria-live="polite">25:00</div>
+            </div>
+            <div class="meta">
+                <span id="modeLabel" class="mode">Pomodoro</span>
+            </div>
+            <div class="controls">
+                <button id="startPause" class="btn primary" aria-pressed="false">Başlat</button>
+                <button id="reset" class="btn" title="R">Sıfırla</button>
+                <button id="skip" class="btn" title="S">Atla</button>
+            </div>
+
+
+            <details class="settings">
+                <summary>Ayarlar (Stretch)</summary>
+                <form id="settingsForm">
+                    <label>Odak (dk) <input id="workMin" type="number" min="1" max="120" value="25"></label>
+                    <label>Mola (dk) <input id="breakMin" type="number" min="1" max="60" value="5"></label>
+                    <button class="btn" type="submit">Kaydet</button>
+                </form>
+                <small>Değerler kaydedilir; sonraki açılışta hatırlanır.</small>
+            </details>
+        </section>
+
+
+        <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+    </main>
+
+
+    <footer class="container footer">
+        <small>© 2025 Frontend30 • Day‑06</small>
+    </footer>
+
+
+    <script src="/app.js"></script>
+</body>
+</html>
